@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time to Go · Support</title>
+<meta name="description" content="Time to Go support — choose your language to read the help page.">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+    <header class="hero">
+        <img class="icon" src="assets/icon.png" alt="Time to Go">
+        <h1>Time to Go · 再玩5分钟</h1>
+        <p class="tagline">Support · 技术支持</p>
+    </header>
+
+    <section class="card">
+        <h2>Language · 语言</h2>
+        <ul class="langs" style="margin-top:12px;justify-content:flex-start">
+            <li><a href="en/index.html">English</a></li>
+            <li><a href="zh-Hans/index.html">简体中文</a></li>
+            <li><a href="ja/index.html">日本語</a></li>
+            <li><a href="ko/index.html">한국어</a></li>
+            <li><a href="fr/index.html">Français</a></li>
+            <li><a href="de/index.html">Deutsch</a></li>
+            <li><a href="es/index.html">Español</a></li>
+        </ul>
+    </section>
+</div>
+<script>
+// 按浏览器语言跳到对应语言页，找不到就用英文
+(function () {
+    var map = {"en":"en/index.html","zh-Hans":"zh-Hans/index.html","ja":"ja/index.html","ko":"ko/index.html","fr":"fr/index.html","de":"de/index.html","es":"es/index.html","en-us":"en/index.html","en-gb":"en/index.html","zh":"zh-Hans/index.html","zh-cn":"zh-Hans/index.html","zh-hans":"zh-Hans/index.html","zh-sg":"zh-Hans/index.html","ja-jp":"ja/index.html","ko-kr":"ko/index.html","fr-fr":"fr/index.html","fr-ca":"fr/index.html","de-de":"de/index.html","de-at":"de/index.html","de-ch":"de/index.html","es-es":"es/index.html","es-mx":"es/index.html","es-419":"es/index.html"};
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < langs.length; i++) {
+        var tag = String(langs[i]).toLowerCase();
+        if (map[tag]) { location.replace(map[tag]); return; }
+        var base = tag.split("-")[0];
+        if (map[base]) { location.replace(map[base]); return; }
+    }
+})();
+</script>
+</body>
+</html>
